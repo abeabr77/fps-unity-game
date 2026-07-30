@@ -1,11 +1,25 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 
 public class Shotgun : MonoBehaviour
 {
+    private PlayerMovement playerMovement;
+    private ParticleSystem shotgunMuzzleFlash;
+    [SerializeField] private Light muzzleLight;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerMovement = GetComponentInParent<PlayerMovement>();
+        shotgunMuzzleFlash = GetComponentInChildren<ParticleSystem>();
+        muzzleLight.enabled = false;
         
+    }
+
+    private IEnumerator MuzzleDuration()
+    {
+        yield return new WaitForSeconds(0.05f);
+        muzzleLight.enabled = false;
     }
 
     // Update is called once per frame
@@ -13,9 +27,14 @@ public class Shotgun : MonoBehaviour
     {
         
     }
-
-    public void check()
+    
+    public void fire()
     {
-        Debug.Log("it works");
+        Debug.Log("shotgun fired");
+        playerMovement.ShotgunBlast();
+        shotgunMuzzleFlash.Play();
+        muzzleLight.enabled = true;
+        StartCoroutine(MuzzleDuration());
+
     }
 }
