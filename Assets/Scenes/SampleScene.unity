@@ -807,7 +807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c32d9cb916293b4e8fbed7d52d39b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  mouseSensitivity: 0.5
+  mouseSensitivity: 0.75
   playerBody: {fileID: 1438998072}
 --- !u!1 &613464142
 GameObject:
