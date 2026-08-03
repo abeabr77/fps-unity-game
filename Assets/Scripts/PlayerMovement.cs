@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private MouseLook mouseLook;
+    [SerializeField] private CameraLook cameraLook;
     public Rigidbody rb;
     private Vector2 moveInput;
 
@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
     public void AirMovement() // Air Strafing
     {
         // Get movement input on x axis only.
-        Vector3 airDirection = mouseLook.transform.right * moveInput.x; 
+        Vector3 airDirection = cameraLook.transform.right * moveInput.x; 
         airDirection.y = 0;
 
         float currentSpeed =
@@ -67,6 +67,6 @@ public class PlayerMovement : MonoBehaviour
     public void ShotgunBlast()
     {
         //Debug.Log("Shotgun blast");
-        rb.AddForce(-mouseLook.transform.forward * impulseStrength, ForceMode.Impulse);
+        rb.AddForce(-cameraLook.transform.forward * impulseStrength, ForceMode.Impulse);
     }
 }

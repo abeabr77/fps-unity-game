@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class CameraLook : MonoBehaviour
 {
-
     public float mouseSensitivity = 0.75f;
     public Transform playerBody;
 

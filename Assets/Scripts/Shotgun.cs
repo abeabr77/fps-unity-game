@@ -6,12 +6,14 @@ public class Shotgun : MonoBehaviour
 {
     private PlayerMovement playerMovement;
     private ParticleSystem shotgunMuzzleFlash;
+    private FPSCamera cameraFX;
     [SerializeField] private Light muzzleLight;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerMovement = GetComponentInParent<PlayerMovement>();
         shotgunMuzzleFlash = GetComponentInChildren<ParticleSystem>();
+        cameraFX = GetComponentInParent<FPSCamera>();
         muzzleLight.enabled = false;
         
     }
@@ -32,9 +34,13 @@ public class Shotgun : MonoBehaviour
     {
         Debug.Log("shotgun fired");
         playerMovement.ShotgunBlast();
+
         shotgunMuzzleFlash.Play();
         muzzleLight.enabled = true;
         StartCoroutine(MuzzleDuration());
+
+        cameraFX.StartShake();
+  
 
     }
 }
