@@ -5,7 +5,7 @@ using UnityEngine;
 public class FPSCamera : MonoBehaviour
 {
     public bool startshake = false;
-    public float duration = 1f;
+    [SerializeField] private float duration = 1f;
     public AnimationCurve shakeCurve;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,32 +17,38 @@ public class FPSCamera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if (startshake)
-       // {
-          //  startshake = false;
-           // StartCoroutine(ImpulseShake());
-        //}
+        if (startshake)
+        {
+            startshake = false;
+            StartShake();
+        }
     }
 
-    public void StartShake ()
+    public void StartShake()
     {
         StartCoroutine(ImpulseShake());
     }
 
     public IEnumerator ImpulseShake()
     {
-        Vector3 startPosition = transform.localPosition;
+
+        // Store the camera rotation in a quaternion. Rotation is already a quat.
+        Quaternion startRotation = transform.localRotation;
         float elapsedTime = 0f;
 
         while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
+            // Curve graph in editor
             float strength = shakeCurve.Evaluate(elapsedTime / duration);
-            transform.localPosition = startPosition + Random.insideUnitSphere * strength;
+
+            Vector3 randomRotation = Random.insideUnitSphere * strength;
+            // Quaternify the vector3
+            transform.localRotation = startRotation * Quaternion.Euler(randomRotation);
             yield return null;
         }
 
-        transform.localPosition = startPosition;
+        transform.localRotation = startRotation;
     }
 
 }

@@ -50,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 airDirection = cameraLook.transform.right * moveInput.x; 
         airDirection.y = 0;
 
+        // Find how much speed is already going in the desired direction
         float currentSpeed =
             Vector3.Dot(rb.linearVelocity, airDirection.normalized);
 
