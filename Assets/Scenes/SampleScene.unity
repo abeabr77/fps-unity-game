@@ -6142,8 +6142,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6d9174ce93c7b7418f4ea5363a7e8cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  swayMultiplier: 8
-  smooth: 2
+  swayMultiplier: 10
+  smooth: 4
 --- !u!114 &1438998077
 MonoBehaviour:
   m_ObjectHideFlags: 0
