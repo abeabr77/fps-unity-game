@@ -8,6 +8,10 @@ public class Shotgun : MonoBehaviour
     private ParticleSystem shotgunMuzzleFlash;
     private FPSCamera cameraFX;
     [SerializeField] private Light muzzleLight;
+    [SerializeField] private float recoilMultiplier;
+    [SerializeField] private float recoilSmoothing;
+
+    public bool recoilT = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,7 +31,12 @@ public class Shotgun : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (recoilT)
+        {
+            recoil();
+            recoilT = false;
+        }
+
     }
     
     public void fire()
@@ -41,6 +50,16 @@ public class Shotgun : MonoBehaviour
 
         cameraFX.StartShake();
   
+    }
+
+    public void recoil()
+    {
+        Quaternion startRotation = transform.localRotation;
+
+        Quaternion tilt = Quaternion.AngleAxis(5 * recoilMultiplier, Vector3.right);
+        Quaternion targetRotation = transform.localRotation * tilt;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, recoilSmoothing * Time.deltaTime);
+        // weapon tilt from weapon controller interfering with recoil 
 
     }
 }
