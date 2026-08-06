@@ -6067,6 +6067,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   muzzleLight: {fileID: 2093051729}
+  recoilMultiplier: 0
+  recoilSmoothing: 2
+  recoilT: 0
 --- !u!1 &1438998068
 GameObject:
   m_ObjectHideFlags: 0
@@ -6142,8 +6145,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6d9174ce93c7b7418f4ea5363a7e8cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  swayMultiplier: 10
-  smooth: 4
+  swayMultiplier: 8
+  smooth: 2
 --- !u!114 &1438998077
 MonoBehaviour:
   m_ObjectHideFlags: 0
