@@ -42,6 +42,6 @@ public class WeaponController : MonoBehaviour
 
         Quaternion targetRotation = rotationX * rotationY;
 
-       // shotgun.transform.localRotation = Quaternion.Slerp(shotgun.transform.localRotation, targetRotation, smooth * Time.deltaTime);
+        shotgun.transform.localRotation = Quaternion.Slerp(shotgun.transform.localRotation, targetRotation, smooth * Time.deltaTime);
     }
 }
