@@ -1,2 +1,2 @@
-# fps unity game
+# Shotgun movement based fps game
 
